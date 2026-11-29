@@ -1,1 +1,123 @@
+                                              #(1.next_fit--- Memory Block Class)
+class MemoryBlock:
+    def __init__(self, size):#  __init__ ata holo 'constructor'.auto chole class er object create korar somoy call hoye. size parameter pass kora hoyeche
+        self.size = size #Memory Size koto
+        self.free = True  #Memory Free ache ki na
+        self.process = None # Memory er majhe kono process rakha ache ki  na
+
+
+# Next Fit Algorithm
+# memory maney ; block er size ,block_faka_ase,block a kono process nai ; process size,process name, start index
+
+def next_fit(memory, process_size, process_name, start_index):
+
+    n = len(memory) # length to run loop correctly ;n=5 ,5ta block ache; 0,1,2,3,4
+    i = start_index
+
+    while True:
+
+        block = memory[i]
+
+        if block.free and block.size >= process_size:
+
+            block.free = False
+            block.process = process_name
+
+            fragmentation = block.size - process_size
+
+            return fragmentation, (i + 1) % n
+
+        i = (i + 1) % n # % n= n er value joto dibo, i er value kokhonoi n er theke boro hbe na 
+
+        if i == start_index:
+            break
+        
+#loop bondho korar jonno, bondho hole kono block allocate hobe na, start_index return korbe
+    return None, start_index 
+    
+
+
+
+# Main Program
+
+memory_sizes = [100, 500, 200, 300, 600]
+processes = [212, 417, 112, 426]
+
+# Create Separate Memory Copies (Class use kora hoyeche)
+#100 er jonno;MemoryBlock(100) size=100,block.free=True,block a process=None ;
+#MemoryBlock(100) mane; block er size-100 ,block faka ase,kono poress nai.
+memory_nf = [MemoryBlock(size) for size in memory_sizes]  
+
+# ------------------------------------------
+# Next Fit Execution
+# ------------------------------------------
+print("\n========== NEXT FIT ==========")
+
+nf_fragment = 0
+start = 0
+
+#enumerate function use kore index and value ekshathe pawa jabe;
+#  i=index(0,1,2,3), p=process size(p1-212,p2-417,p3-112,p4-426)
+for i, p in enumerate(processes):
+    result, start = next_fit(memory_nf, p, f"P{i+1}", start)
+
+    if result is not None:
+        nf_fragment += result
+        print(f"Process P{i+1} allocated")
+    else:
+        print(f"Process P{i+1} cannot be allocated")
+
+
+
+                                         #(2. first_fit--- Memory Block Class)
+
+class MemoryBlock:
+    def __init__(self, size):
+        self.size = size #Memory Size koto
+        self.free = True  #Memory Free ache ki na
+        self.process = None # Memory er majhe kono process rakha ache ki  na
+
+ 
+
+# First Fit Algorithm (Etuk mukhosto- Xm e asle etuk likhlei hbe)
+def first_fit(memory, process_size, process_name):  # Parameter: memory (list of MemoryBlock), process_size (int), process_name (str) pass korchi
+
+    for block in memory:
+
+        if block.free and block.size >= process_size:
+
+            block.free = False
+            block.process = process_name
+
+            fragmentation = block.size - process_size # Calculate fragmentation
+
+            return fragmentation
+
+    return None
+
+
+# Main Program
+
+memory_sizes = [100, 500, 200, 300, 600]
+processes = [212, 417, 112, 426]
+
+# Create Separate Memory Copies (Class use kora hoyeche)
+memory_ff = [MemoryBlock(size) for size in memory_sizes]  
+
+# First Fit Execution
+print("\n========== FIRST FIT ==========")
+
+ff_fragment = 0
+
+for i, p in enumerate(processes):
+
+    result = first_fit(memory_ff, p, f"P{i+1}")
+
+    if result is not None:
+        ff_fragment += result
+        print(f"Process P{i+1} allocated")
+    else:
+        print(f"Process P{i+1} cannot be allocated")
+
+
 
