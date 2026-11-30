@@ -121,3 +121,60 @@ for i, p in enumerate(processes):
 
 
 
+                                                # 3 & 4_best_worst Memory Block Class 
+
+class MemoryBlock:
+    def __init__(self, size):
+        self.size = size #Memory Size koto
+        self.free = True  #Memory Free ache ki na
+        self.process = None # Memory er majhe kono process rakha ache ki  na
+
+ 
+# Worst Fit Algorithm
+def worst_fit(memory, process_size, process_name):
+
+    worst_block = None
+    max_fragment = -1 # min_fragment = float("inf"))
+
+    for block in memory:
+
+        if block.free and block.size >= process_size:
+
+            fragment = block.size - process_size
+
+            if fragment > max_fragment:  #if fragment < min_fragment:
+                max_fragment = fragment  #max_fragment=min_fragment 
+                worst_block = block      #best_block = worst_block
+
+    if worst_block:
+
+        worst_block.free = False
+        worst_block.process = process_name
+
+        return max_fragment   #return min_fragment
+
+    return None
+
+
+# Main Program
+
+memory_sizes = [100, 500, 200, 300, 600]
+processes = [212, 417, 112, 426]
+
+# Create Separate Memory Copies (Class use kora hoyeche)
+memory_wf = [MemoryBlock(size) for size in memory_sizes]  
+
+# Best Fit Execution
+print("\n========== WORST FIT ==========")
+
+wf_fragment = 0
+
+for i, p in enumerate(processes):
+
+    result = worst_fit(memory_wf, p, f"P{i+1}")
+
+    if result is not None:
+        wf_fragment += result
+        print(f"Process P{i+1} allocated")
+    else:
+        print(f"Process P{i+1} cannot be allocated")
